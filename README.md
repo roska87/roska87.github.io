@@ -1,0 +1,7 @@
+# roska87.github.io
+
+Página personal de desarrollador de Ari Rostkier: https://roska87.github.io/
+
+Sitio estático para GitHub Pages, sin compilación. `index.html` en español, `en.html` en inglés, estilos en `estilo.css`, imágenes en `img/`.
+
+Convive con los sitios de proyecto del mismo usuario, que siguen en sus propios repos (por ejemplo `runwave-legal` y `crisol-legal`). No crear acá carpetas con esos nombres, para que las rutas no choquen.
