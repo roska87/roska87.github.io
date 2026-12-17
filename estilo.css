@@ -59,4 +59,8 @@ h2 { font-size: 1.15rem; margin: 2.25rem 0 .75rem; }
 .enlaces { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .95rem; }
 .enlaces a { display: inline-block; padding: .35rem 0; }
 
+.redes { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.redes a { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem 0; }
+.logo { width: 1.35em; height: 1.35em; flex: none; color: var(--texto); }
+
 footer { margin-top: 3rem; font-size: .85rem; color: var(--suave); }
