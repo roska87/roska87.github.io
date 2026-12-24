@@ -11,33 +11,35 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 APPS = [
     dict(clave='runwave', nombre='Runwave',
-         tienda='https://apps.apple.com/app/id6836935765',
+         tiendas=[('App Store', 'https://apps.apple.com/app/id6836935765'),
+                  ('Google Play', 'https://play.google.com/store/apps/details?id=com.arostkier.runwave')],
          es=dict(desc='Entrenamientos de running estructurados, del teléfono al reloj.',
-                 plat='iPhone · iPad · Apple Watch', extra='Android, pronto',
+                 plat='iPhone · iPad · Apple Watch · Android',
                  soporte='https://roska87.github.io/runwave-legal/soporte.html',
                  privacidad='https://roska87.github.io/runwave-legal/privacidad.html'),
          en=dict(desc='Structured running workouts, from your phone to your watch.',
-                 plat='iPhone · iPad · Apple Watch', extra='Android coming soon',
+                 plat='iPhone · iPad · Apple Watch · Android',
                  soporte='https://roska87.github.io/runwave-legal/support.html',
                  privacidad='https://roska87.github.io/runwave-legal/privacy.html')),
     dict(clave='crisol', nombre='Crisol',
-         tienda='https://apps.apple.com/app/id6824268248',
+         tiendas=[('App Store', 'https://apps.apple.com/app/id6824268248')],
          es=dict(desc='Finanzas personales: lo que tenés disponible hoy, lo comprometido en tarjetas y lo que viene.',
-                 plat='iPhone', extra='',
+                 plat='iPhone',
                  soporte='https://roska87.github.io/crisol-legal/soporte.html',
                  privacidad='https://roska87.github.io/crisol-legal/privacidad.html'),
          en=dict(desc="Personal finances: what you have available today, what's committed on your cards, and what's coming.",
-                 plat='iPhone', extra='',
+                 plat='iPhone',
                  soporte='https://roska87.github.io/crisol-legal/support.html',
                  privacidad='https://roska87.github.io/crisol-legal/privacy.html')),
     dict(clave='incide', nombre='Incide',
-         tienda='https://apps.apple.com/uy/app/id6822997542',
+         tiendas=[('App Store', 'https://apps.apple.com/uy/app/id6822997542'),
+                  ('Google Play', 'https://play.google.com/store/apps/details?id=uy.mapaseguro.app')],
          es=dict(desc='Mapa colaborativo de incidentes, hecho por la gente.',
-                 plat='iPhone', extra='',
+                 plat='iPhone · Android',
                  soporte='https://incide-uy.github.io/',
                  privacidad='https://incide-uy.github.io/privacidad.html'),
          en=dict(desc='A crowd-sourced map of incidents, made by people. In Spanish.',
-                 plat='iPhone', extra='',
+                 plat='iPhone · Android',
                  soporte='https://incide-uy.github.io/',
                  privacidad='https://incide-uy.github.io/privacidad.html', hreflang='es')),
 ]
@@ -46,14 +48,14 @@ TEXTOS = {
     'es': dict(archivo='index.html', idioma_nav='Idioma',
                description='Ari Rostkier: hago software, y no solo software. Apps publicadas y contacto.',
                saludo='Hola, soy', lema='Hago software, y no solo software. La mayoría funciona.',
-               apps='Apps publicadas', tienda_vh='{n} en la ', soporte='Soporte', privacidad='Privacidad',
+               apps='Apps publicadas', tienda_vh='{n}: ', soporte='Soporte', privacidad='Privacidad',
                de=' de {n}', contacto='Contacto',
                nota='¿Necesitás ayuda con una app? Usá el enlace «Soporte» de esa app, más arriba.',
                correo='Correo'),
     'en': dict(archivo='en.html', idioma_nav='Language',
                description='Ari Rostkier: I make software, and not only software. Published apps and contact.',
                saludo="Hi, I'm", lema='I make software, and not only software. Most of it works.',
-               apps='Published apps', tienda_vh='{n} on the ', soporte='Support', privacidad='Privacy',
+               apps='Published apps', tienda_vh='{n}: ', soporte='Support', privacidad='Privacy',
                de=' for {n}', contacto='Contact',
                nota="Need help with an app? Use that app's Support link above.",
                correo='Email'),
@@ -69,19 +71,23 @@ ICONOS = {
 
 def tarjeta(app, idioma, t):
     d = app[idioma]; n = app['nombre']; hl = f' hreflang="{d["hreflang"]}"' if d.get('hreflang') else ''
-    extra = f'<span class="pronto">{escape(d["extra"])}</span>' if d['extra'] else ''
+    vh = escape(t['tienda_vh'].format(n=n))
+    botones = '\n          '.join(
+        f'<a class="boton" href="{escape(url)}"><span class="vh">{vh}</span>{tienda} <span aria-hidden="true">↗</span></a>'
+        for tienda, url in app['tiendas'])
     return f'''    <li class="app">
       <div class="app-cabeza">
         <img src="img/{app['clave']}.png" alt="" width="60" height="60">
         <div>
           <h3>{n}</h3>
           <p class="plataformas">{escape(d['plat'])}</p>
-          {extra}
         </div>
       </div>
       <p class="desc">{escape(d['desc'])}</p>
       <div class="app-pie">
-        <a class="boton" href="{app['tienda']}"><span class="vh">{escape(t['tienda_vh'].format(n=n))}</span>App Store <span aria-hidden="true">↗</span></a>
+        <span class="tiendas">
+          {botones}
+        </span>
         <span class="secundarios">
           <a href="{d['soporte']}"{hl}>{t['soporte']}<span class="vh">{escape(t['de'].format(n=n))}</span></a>
           <a href="{d['privacidad']}"{hl}>{t['privacidad']}<span class="vh">{escape(t['de'].format(n=n))}</span></a>
